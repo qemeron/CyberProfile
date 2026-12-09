@@ -1,5 +1,4 @@
 from __future__ import annotations
-from pathlib import Path
 from PySide6.QtWidgets import QPlainTextEdit
 from cyberprofile.gui.pages.base import BasePage
 from cyberprofile.gui.widgets import Card, DataTable, muted, primary_button

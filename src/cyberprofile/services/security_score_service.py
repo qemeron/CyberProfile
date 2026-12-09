@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
-
 from cyberprofile.core.models import Finding, ModuleResult
 from cyberprofile.core.severity import Severity
 
@@ -17,6 +15,9 @@ CATEGORIES = {
     "Threat Intelligence": {"threat_intel", "cve"},
     "Configuration Security": {"password", "file_analyzer", "log_analyzer", "phishing", "image_intel"},
 }
+
+# Aggregated/derived results must not feed back into the score.
+EXCLUDED_MODULES = {MODULE, "ai"}
 
 WEIGHTS = {"critical": 25, "high": 15, "medium": 8, "low": 3, "info": 0}
 
@@ -36,7 +37,8 @@ def _score_for_findings(findings: list[dict]) -> dict:
 
 def compute_security_score(projects_service, project_id: int | None = None) -> ModuleResult:
     result = ModuleResult(module=MODULE, target=f"project:{project_id or 'all'}", profile="local")
-    findings = projects_service.list_findings(project_id=project_id, status="open", limit=5000)
+    findings = [f for f in projects_service.list_findings(project_id=project_id, status="open", limit=5000)
+                if f.get("module") not in EXCLUDED_MODULES]
     by_cat = {k: [] for k in CATEGORIES}
     for f in findings:
         mod = f.get("module")

@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QUrl
+from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import (QCheckBox, QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QTabWidget,
+from PySide6.QtWidgets import (QCheckBox, QFileDialog, QFormLayout, QHBoxLayout, QLineEdit, QTabWidget,
                                QVBoxLayout, QWidget)
 
 from cyberprofile.core.models import ModuleResult
 from cyberprofile.gui.pages.base import BasePage
 from cyberprofile.gui.widgets import Card, DataTable, ProjectSelector, consent_checkbox, muted, primary_button, secondary_button
-from cyberprofile.security.osint_platforms.registry import PLATFORMS, platform_keys_for_tab
+from cyberprofile.security.osint_platforms.registry import platform_keys_for_tab
 from cyberprofile.services.osint_service import run_cross_platform_search, run_osint, run_username_search
 from cyberprofile.utils.errors import AuthorizationError, CyberProfileError
 from cyberprofile.utils.export import export_csv, export_json

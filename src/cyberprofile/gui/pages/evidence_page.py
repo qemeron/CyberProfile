@@ -1,5 +1,4 @@
 from __future__ import annotations
-import json
 from pathlib import Path
 from PySide6.QtWidgets import QFileDialog, QFormLayout, QHBoxLayout, QLineEdit, QPlainTextEdit
 from cyberprofile.gui.pages.base import BasePage

@@ -1,4 +1,3 @@
-from pathlib import Path
 
 from cyberprofile.services.password_service import assess_password
 from cyberprofile.services.plugin_service import list_plugins

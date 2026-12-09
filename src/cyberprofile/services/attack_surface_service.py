@@ -2,14 +2,11 @@
 
 from __future__ import annotations
 
-import json
-from typing import Any
 
 from cyberprofile.core.models import Finding, ModuleResult
 from cyberprofile.core.severity import Severity
 from cyberprofile.security import dns_tools, subdomains, tls_checks
 from cyberprofile.services.common import ProgressCallback, Stopwatch, build_session, notify
-from cyberprofile.utils.errors import ValidationError
 from cyberprofile.utils.validators import validate_domain
 
 MODULE = "attack_surface"

@@ -12,7 +12,8 @@ from sqlalchemy import func, or_, select
 from cyberprofile.core.authorization import ScopeEntry
 from cyberprofile.core.models import Finding, ModuleResult
 from cyberprofile.core.severity import SEVERITY_ORDER, count_by_severity, parse_severity
-from cyberprofile.db.models import Client, FindingRecord, Note, Project, ReportRecord, ScanRecord, ScopeTarget
+from cyberprofile.db.models import (AuditSnapshot, Client, EvidenceItem, FindingRecord, Note, Project, ReportRecord,
+                                    ScanRecord, ScopeTarget)
 from cyberprofile.db.session import Database
 from cyberprofile.utils.errors import ValidationError
 from cyberprofile.utils.validators import validate_scope_entry, validate_text

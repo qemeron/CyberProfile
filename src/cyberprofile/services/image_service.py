@@ -5,7 +5,6 @@ No face recognition / identity lookup. No automatic external upload.
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from typing import Any
@@ -160,7 +159,7 @@ def remove_metadata_copy(src: Path, dst: Path) -> Path:
     try:
         from PIL import Image
     except Exception as exc:
-        raise ValidationError(f"Pillow is required to remove metadata: {exc}")
+        raise ValidationError(f"Pillow is required to remove metadata: {exc}") from exc
     img = Image.open(src)
     data = list(img.getdata())
     clean = Image.new(img.mode, img.size)
