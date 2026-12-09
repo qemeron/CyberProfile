@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from PySide6.QtGui import QIcon, QKeySequence, QShortcut
-from PySide6.QtWidgets import (QButtonGroup, QFrame, QHBoxLayout, QLabel, QMainWindow, QPushButton,
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QButtonGroup, QFrame, QHBoxLayout, QLabel, QMainWindow, QPushButton, QScrollArea,
                                QStackedWidget, QVBoxLayout, QWidget)
 
 from cyberprofile import __version__
@@ -95,6 +96,20 @@ class MainWindow(QMainWindow):
         side.addWidget(logo)
         side.addWidget(tagline)
 
+        # The navigation list scrolls so that every entry stays readable on small screens.
+        nav_host = QWidget()
+        nav_host.setObjectName("NavHost")
+        nav = QVBoxLayout(nav_host)
+        nav.setContentsMargins(0, 0, 0, 0)
+        nav.setSpacing(1)
+        nav_scroll = QScrollArea()
+        nav_scroll.setObjectName("NavScroll")
+        nav_scroll.setWidgetResizable(True)
+        nav_scroll.setFrameShape(QFrame.NoFrame)
+        nav_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        nav_scroll.setWidget(nav_host)
+        side.addWidget(nav_scroll, 1)
+
         self.stack = QStackedWidget()
         self.pages: dict[str, BasePage] = {}
         self.buttons: dict[str, QPushButton] = {}
@@ -107,14 +122,14 @@ class MainWindow(QMainWindow):
             button.setCursor(button.cursor())
             button.clicked.connect(lambda _=False, k=key: self.show_page(k))
             group.addButton(button)
-            side.addWidget(button)
+            nav.addWidget(button)
             self.buttons[key] = button
             page = page_cls(ctx)
             self.pages[key] = page
             self.stack.addWidget(page)
             if index < 9:
                 QShortcut(QKeySequence(f"Ctrl+{index + 1}"), self, activated=lambda k=key: self.show_page(k))
-        side.addStretch(1)
+        nav.addStretch(1)
         version = QLabel(f"v{__version__}")
         version.setObjectName("Muted")
         version.setContentsMargins(22, 0, 0, 0)

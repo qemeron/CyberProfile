@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import email
 import re
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
-from typing import Any
 
 from cyberprofile.core.models import Finding, ModuleResult
 from cyberprofile.core.severity import Severity
@@ -27,7 +25,6 @@ def analyze_eml(path_str: str, *, progress: ProgressCallback | None = None) -> M
     result = ModuleResult(module=MODULE, target=str(path), profile="eml")
     notify(progress, "Parsing EML...")
     msg = BytesParser(policy=policy.default).parsebytes(path.read_bytes())
-    headers = {k: str(v) for (k, v) in msg.items()}
     from_h = str(msg.get('From',''))
     reply_to = str(msg.get('Reply-To',''))
     subject = str(msg.get('Subject',''))
@@ -67,7 +64,6 @@ def analyze_eml(path_str: str, *, progress: ProgressCallback | None = None) -> M
     result.data["body_preview"] = (body or '')[:2000]
 
     # checks
-    issues = []
     def add(title, sev, desc, evidence="", fix=""):
         result.findings.append(Finding(MODULE, path.name, title, sev, desc, evidence, fix))
     from_domain = _extract_domain(from_h)

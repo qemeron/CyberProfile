@@ -4,13 +4,11 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QPixmap
-from PySide6.QtWidgets import (QCheckBox, QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPlainTextEdit,
-                               QPushButton, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QCheckBox, QFileDialog, QHBoxLayout, QLabel, QLineEdit, QPlainTextEdit)
 
 from cyberprofile.gui.pages.base import BasePage
 from cyberprofile.gui.widgets import Card, DataTable, muted, primary_button, secondary_button
 from cyberprofile.services.image_service import analyze_image, remove_metadata_copy
-from cyberprofile.utils.errors import CyberProfileError
 from cyberprofile.utils.export import export_json
 
 

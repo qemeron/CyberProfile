@@ -34,6 +34,7 @@ QFrame#Card { background-color: @CARD; border: 1px solid @BORDER; border-radius:
 QFrame#Card QLabel { background: transparent; }
 QFrame#Sidebar { background-color: @SURFACE; border: none; border-right: 1px solid @BORDER; }
 QFrame#Sidebar QLabel { background: transparent; }
+QScrollArea#NavScroll, QWidget#NavHost { background: transparent; border: none; }
 
 QPushButton { background-color: @PURPLE; color: white; border: none; border-radius: 9px;
               padding: 9px 18px; font-weight: 600; }
@@ -44,7 +45,7 @@ QPushButton#Secondary { background-color: transparent; border: 1px solid @BORDER
 QPushButton#Secondary:hover { background-color: @CARD_HOVER; border-color: @VIOLET; }
 QPushButton#Danger { background-color: transparent; border: 1px solid #6B2A35; color: @DANGER; }
 QPushButton#Danger:hover { background-color: #2B1319; }
-QPushButton#Nav { background: transparent; color: @MUTED; text-align: left; padding: 12px 20px;
+QPushButton#Nav { background: transparent; color: @MUTED; text-align: left; padding: 8px 20px;
                   border: none; border-left: 3px solid transparent; border-radius: 0; font-weight: 500; }
 QPushButton#Nav:hover { background-color: #1F1833; color: @TEXT; }
 QPushButton#Nav:checked { background-color: #2A1F47; color: white; border-left: 3px solid @VIOLET; }

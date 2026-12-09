@@ -1,6 +1,6 @@
 from __future__ import annotations
 from pathlib import Path
-from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QPlainTextEdit
+from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QPlainTextEdit
 from cyberprofile.gui.pages.base import BasePage
 from cyberprofile.gui.widgets import Card, DataTable, ProjectSelector, muted, primary_button, secondary_button
 from cyberprofile.utils.export import export_json

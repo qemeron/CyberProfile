@@ -13,7 +13,7 @@ from cyberprofile.config import Settings
 from cyberprofile.core.models import Finding, ModuleResult
 from cyberprofile.core.severity import Severity
 from cyberprofile.security import dns_tools, subdomains, whois_tools
-from cyberprofile.security.osint_platforms.registry import PLATFORM_BY_KEY, check_username, cross_platform_search, platform_keys_for_tab
+from cyberprofile.security.osint_platforms.registry import PLATFORM_BY_KEY, check_username, cross_platform_search
 from cyberprofile.services.common import ProgressCallback, Stopwatch, build_session, notify
 from cyberprofile.utils.errors import NetworkError
 from cyberprofile.utils.validators import validate_domain
