@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CyberProfile
+Comment=Authorized cybersecurity assessment toolkit
+Exec=cyberprofile
+Icon=cyberprofile
+Terminal=false
+Categories=Network;Security;

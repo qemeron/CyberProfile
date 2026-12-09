@@ -1,0 +1,38 @@
+[project]
+name = "cyberprofile"
+version = "2.0.0"
+description = "CyberProfile 2.0 - Advanced Intelligence & AI Edition for authorized assessments"
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6>=6.6",
+    "SQLAlchemy>=2.0",
+    "requests>=2.31",
+    "dnspython>=2.4",
+    "reportlab>=4.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6", "ruff>=0.5"]
+
+[project.scripts]
+cyberprofile = "cyberprofile.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E9", "F", "B"]
+ignore = ["B905"]
